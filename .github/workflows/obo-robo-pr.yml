@@ -31,7 +31,20 @@ jobs:
       id: detect_changes
       run: |
         base="${{ github.event.pull_request.base.sha }}"
-        lines="$(git diff --unified=0 --no-color --no-prefix -r "$base" HEAD -- PSI-MOD.obo | grep -oP '^@@ -\d+(,\d+)? \+\K\d+' | paste -sd, -)"
+        lines="$(
+          git diff --unified=0 --no-color --no-prefix -r "$base" HEAD -- PSI-MOD.obo |
+            awk '
+              /^@@ / {
+                match($0, /\+[0-9]+/)
+                line = substr($0, RSTART + 1, RLENGTH - 1) + 0
+                next
+              }
+              line && /^\+/ {
+                if (substr($0, 2) ~ /[^[:space:]]/) print line
+                line++
+              }
+            ' | paste -sd, -
+        )"
         echo "changed_lines=${lines}" >> "$GITHUB_OUTPUT"
         echo "Changed lines: ${lines}" 
 
