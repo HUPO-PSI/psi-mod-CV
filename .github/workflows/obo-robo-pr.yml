@@ -40,7 +40,9 @@ jobs:
                 next
               }
               line && /^\+/ {
-                if (substr($0, 2) ~ /[^[:space:]]/) print line
+                text = substr($0, 2)
+                # OboRobo assigns a line to the most recent id, so skip stanza headers.
+                if (text ~ /[^[:space:]]/ && text !~ /^\[[^]]+\][[:space:]]*$/) print line
                 line++
               }
             ' | paste -sd, -
@@ -51,7 +53,9 @@ jobs:
     - name: Lint, fix & format OBO file
       id: fix
       run: |
-        echo "result=$(./.github/binaries/obo-robo fix PSI-MOD.obo --changed-line-numbers '${{ steps.detect_changes.outputs.changed_lines }}' --gh-pr)" >> $GITHUB_OUTPUT
+        result="$(./.github/binaries/obo-robo fix PSI-MOD.obo --changed-line-numbers '${{ steps.detect_changes.outputs.changed_lines }}' --gh-pr)"
+        printf '%s\n' "$result"
+        printf 'result=%s\n' "$result" >> "$GITHUB_OUTPUT"
 
     - name: Check for Changes
       id: check_changes
