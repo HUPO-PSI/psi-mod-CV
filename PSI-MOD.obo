@@ -42003,3 +42003,23 @@ xref: Unimod: "Unimod:2016"
 is_a: MOD:02004 ! O3-acylated L-threonine
 is_a: MOD:02122 ! TMTpro reporter+balance reagent acylated residue
 is_a: MOD:02125 ! TMTpro reporter+balance reagent O-acylated residue
+
+[Term]
+id: MOD:02131
+name: N6-[(S)-lactoyl]-L-lysine
+def: "A protein modification in which an (S)-lactoyl group is attached by an amide bond to the side-chain amino group of an L-lysine residue." [ChEBI:231527, PubMed:31645732, PubMed:39030363, Unimod:2114#K]
+synonym: "L-lactyllysine" EXACT PSI-MOD-label []
+synonym: "Lactylation" RELATED Unimod-interim []
+synonym: "lysine L-lactylation" EXACT PSI-MOD-alternate []
+xref: DiffAvg: "72.06"
+xref: DiffFormula: "C 3 H 4 O 2"
+xref: DiffMono: "72.021129"
+xref: Formula: "C 9 H 16 N 2 O 3"
+xref: MassAvg: "200.23"
+xref: MassMono: "200.116092"
+xref: Origin: "K"
+xref: Smiles: "[C@@H](C(NCCCC[C@@H](C(*)=O)N*)=O)(C)O"
+xref: Source: "natural"
+xref: TermSpec: "none"
+xref: Unimod: "Unimod:2114"
+is_a: MOD:01875 ! N6-acylated L-lysine
